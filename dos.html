@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad Avril ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #102d25, #174c3b, #071c18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* CONTENEDOR */
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #f8d77a;
+    font-size: clamp(28px, 6vw, 40px);
+    margin-bottom: 40px;
+    text-shadow: 0 0 15px #e4b94e;
+    animation: glow 2s infinite alternate;
+}
+
+/* SOBRE */
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: #b82d37;
+    position: relative;
+    margin: auto;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 15px 35px #0008;
+    transition: 0.5s;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 115px solid #e64a50;
+    transform-origin: top;
+    transition: transform 0.7s;
+    z-index: 4;
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 82px;
+    left: 130px;
+    font-size: 40px;
+    z-index: 5;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope.open {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(50px);
+}
+
+.instruction {
+    color: white;
+    margin-top: 30px;
+    font-size: 16px;
+}
+
+/* CARTA */
+.letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%) scale(0);
+    width: min(90%, 480px);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #fff8e8;
+    color: #513b2b;
+    padding: 35px 30px;
+    border-radius: 8px;
+    box-shadow: 0 15px 60px #0009;
+    transition: 0.7s;
+    z-index: 10;
+    line-height: 1.8;
+    text-align: left;
+    border: 4px double #d5ae64;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.letter h2 {
+    text-align: center;
+    color: #b52c36;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.letter p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    color: #b52c36;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+.close {
+    display: block;
+    margin: 25px auto 0;
+    border: none;
+    background: #b52c36;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.close:hover {
+    background: #781c26;
+    transform: scale(1.05);
+}
+
+/* DECORACIÓN */
+.decoration {
+    color: #f8d77a;
+    font-size: 25px;
+    margin-top: 20px;
+    letter-spacing: 10px;
+}
+
+/* NIEVE */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    animation: snowfall linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ffd700;
+    }
+    to {
+        text-shadow: 0 0 25px #ffcc00;
+    }
+}
+
+/* CELULARES */
+@media(max-width: 400px) {
+    .envelope {
+        width: 260px;
+    }
+
+    .envelope::before {
+        border-left-width: 130px;
+        border-right-width: 130px;
+    }
+
+    .envelope::after {
+        left: 110px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎄 Una sorpresa para Avril 🎄</h1>
+
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+    <div class="decoration">✦ ❄ ✦</div>
+
+    <p class="instruction">
+        ❤️ Haz clic en el sobre para abrir tu carta ❤️
+    </p>
+
+</div>
+
+<!-- CARTA NAVIDEÑA -->
+<div class="letter" id="letter">
+
+    <h2>🎄 ¡Feliz Navidad, Avril! 🎄</h2>
+
+    <p>Querida Avril: ❤️</p>
+
+    <p>
+        En esta Navidad quiero desearte mucha felicidad,
+        amor y momentos inolvidables.
+    </p>
+
+    <p>
+        Espero que cada día esté lleno de sonrisas,
+        que nunca te falten motivos para ser feliz
+        y que todos tus sueños poco a poco se hagan realidad.
+    </p>
+
+    <p>
+        Que la magia de esta Navidad ilumine tu vida,
+        que recibas mucho cariño y que el próximo año
+        venga acompañado de nuevas oportunidades,
+        aventuras y momentos maravillosos.
+    </p>
+
+    <p>
+        Nunca olvides lo especial que eres y lo bonito
+        que es tener personas como tú en este mundo.
+    </p>
+
+    <p style="text-align:center; color:#b52c36;">
+        ✨ Que tengas una Navidad tan bonita como tu sonrisa. ✨
+    </p>
+
+    <div class="signature">
+        Con mucho cariño ❤️<br>
+        ¡Feliz Navidad, Avril! 🎅
+    </div>
+
+    <button class="close" onclick="closeLetter()">
+        Cerrar carta ❤️
+    </button>
+
+</div>
+
+<script>
+
+// ABRIR CARTA
+function openLetter() {
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("letter").classList.add("show");
+    }, 500);
+}
+
+// CERRAR CARTA
+function closeLetter() {
+    document.getElementById("letter").classList.remove("show");
+
+    setTimeout(() => {
+        document.getElementById("envelope").classList.remove("open");
+    }, 500);
+}
+
+// CREAR NIEVE
+for (let i = 0; i < 60; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
