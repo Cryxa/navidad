@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas in Hallownest | Avril</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #e5f2ff;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 20%, #173c63, #071426 65%, #030914);
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 70% 20%, #9bdcff, transparent),
+      radial-gradient(2px 2px at 40% 80%, white, transparent),
+      radial-gradient(1px 1px at 85% 65%, white, transparent);
+    background-size: 180px 180px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 18px 60px;
+}
+
+h1 {
+    color: #c4e8ff;
+    letter-spacing: 4px;
+    text-shadow: 0 0 18px #65baff;
+    font-size: clamp(25px, 5vw, 38px);
+}
+
+.subtitle {
+    color: #a9c9e5;
+    letter-spacing: 2px;
+}
+
+.characters {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 35px;
+    margin: 35px auto;
+    min-height: 150px;
+}
+
+/* Caballero */
+.knight {
+    position: relative;
+    width: 75px;
+    height: 110px;
+    background: #dceeff;
+    border-radius: 40px 40px 18px 18px;
+    box-shadow: 0 0 25px #a7dfff;
+}
+
+.knight:before, .knight:after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 55px;
+    background: #eaf5ff;
+    border-radius: 100% 100% 0 0;
+    top: -27px;
+}
+
+.knight:before { left: 8px; transform: rotate(-15deg); }
+.knight:after { right: 8px; transform: rotate(15deg); }
+
+.knight .eyes {
+    position: absolute;
+    top: 40px;
+    left: 15px;
+    width: 12px;
+    height: 18px;
+    background: #152b49;
+    border-radius: 50%;
+    box-shadow: 30px 0 #152b49;
+}
+
+.cloak {
+    position: absolute;
+    bottom: -8px;
+    left: -10px;
+    width: 95px;
+    height: 45px;
+    background: #172c4d;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* Hornet */
+.hornet {
+    position: relative;
+    width: 55px;
+    height: 105px;
+    background: #c8d8e8;
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 18px #e7f3ff;
+}
+
+.hornet:before, .hornet:after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 75px;
+    background: #e6edf5;
+    border-radius: 100%;
+    top: -45px;
+}
+
+.hornet:before { left: 3px; transform: rotate(-20deg); }
+.hornet:after { right: 3px; transform: rotate(20deg); }
+
+.hornet .eyes {
+    position: absolute;
+    top: 38px;
+    left: 12px;
+    width: 8px;
+    height: 13px;
+    background: #182a45;
+    border-radius: 50%;
+    box-shadow: 22px 0 #182a45;
+}
+
+.hornet-cloak {
+    position: absolute;
+    bottom: -8px;
+    left: -8px;
+    width: 72px;
+    height: 43px;
+    background: #a92e4a;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.character-label {
+    margin-top: 12px;
+    color: #b8d8f3;
+    font-size: 13px;
+}
+
+/* Regalo */
+.gift {
+    margin: 35px auto;
+    width: 130px;
+    height: 110px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+.gift:hover { transform: scale(1.12); }
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 130px;
+    height: 75px;
+    background: #1766a3;
+    border: 2px solid #8ed5ff;
+    box-shadow: 0 0 22px #348ed0;
+}
+
+.gift-box:before {
+    content: "";
+    position: absolute;
+    left: 52px;
+    height: 100%;
+    width: 22px;
+    background: #d9efff;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 18px;
+    left: -8px;
+    width: 146px;
+    height: 20px;
+    background: #308bc7;
+    border: 2px solid #a9e1ff;
+    z-index: 2;
+}
+
+.gift-bow {
+    position: absolute;
+    top: 0;
+    left: 42px;
+    width: 45px;
+    height: 24px;
+    border: 7px solid #d9efff;
+    border-radius: 50%;
+}
+
+.hint {
+    color: #a9d7f5;
+    font-size: 14px;
+}
+
+/* Carta */
+.letter {
+    display: none;
+    background: linear-gradient(145deg, #e8f5ff, #c9e5fa);
+    color: #142b45;
+    border: 2px solid #8ccfff;
+    border-radius: 15px;
+    padding: 28px;
+    margin: 30px auto;
+    max-width: 650px;
+    box-shadow: 0 0 35px #479bd7;
+    text-align: left;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.letter h2 {
+    text-align: center;
+    color: #174c7a;
+}
+
+.letter p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    color: #174c7a;
+}
+
+/* Sueños */
+.dreams {
+    margin: 45px auto;
+    padding: 22px;
+    border: 1px solid #558eb8;
+    border-radius: 15px;
+    background: #102b48a8;
+}
+
+.dreams h2, .charms h2 {
+    color: #b8e3ff;
+    letter-spacing: 2px;
+}
+
+.dream {
+    margin: 15px 0;
+    color: #d2eaff;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* Amuletos */
+.charms {
+    margin: 40px auto;
+}
+
+.charm-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.charm {
+    width: 115px;
+    min-height: 100px;
+    padding: 13px 8px;
+    border: 1px solid #79bce8;
+    border-radius: 12px;
+    background: #123252;
+    color: #d9efff;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.charm:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 18px #6db8ec;
+    background: #1b4b73;
+}
+
+.charm span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+#charmMessage {
+    min-height: 55px;
+    margin: 22px auto;
+    color: #c6e8ff;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+button {
+    background: #174e7b;
+    border: 1px solid #9bd8ff;
+    border-radius: 8px;
+    padding: 12px 22px;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover { background: #287bb5; }
+
+footer {
+    margin-top: 50px;
+    color: #739cbd;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<div class="container">
+
+    <h1>❄ CHRISTMAS IN HALLOWNEST ❄</h1>
+    <p class="subtitle">Un pequeño regalo para alguien especial</p>
+
+    <div class="characters">
+        <div>
+            <div class="knight">
+                <div class="eyes"></div>
+                <div class="cloak"></div>
+            </div>
+            <div class="character-label">El Caballero</div>
+        </div>
+
+        <div>
+            <div class="hornet">
+                <div class="eyes"></div>
+                <div class="hornet-cloak"></div>
+            </div>
+            <div class="character-label">Hornet</div>
+        </div>
+    </div>
+
+    <h2>Una sorpresa te espera, Avril...</h2>
+
+    <div class="gift" id="gift" onclick="openGift()">
+        <div class="gift-bow"></div>
+        <div class="gift-lid"></div>
+        <div class="gift-box"></div>
+    </div>
+
+    <p class="hint">🎁 Haz clic en el regalo para descubrir tu sorpresa 🎁</p>
+
+    <div class="letter" id="letter">
+        <h2>Para Avril ❤️</h2>
+
+        <p>
+            Feliz Navidad, Avril. 🎄
+        </p>
+
+        <p>
+            Había una vez un pequeño viajero que se adentró 
+en un reino desconocido, lleno de oscuridad, misterios y caminos
+ difíciles. No sabía exactamente qué encontraría al final de su 
+aventura, pero aun así decidió seguir adelante.
+        </p>
+
+        <p>
+           Durante su viaje encontró obstáculos, momentos de 
+soledad y desafíos que parecían imposibles de superar. 
+Algunas veces cayó, otras tuvo que comenzar de nuevo,
+ pero nunca dejó de avanzar. Poco a poco descubrió 
+que no necesitaba ser el más fuerte para continuar, 
+sino tener el valor de intentarlo una vez más.
+        </p>
+
+        <p>
+            Y sabes, Avril, creo que la vida se parece un poco a ese viaje.
+
+A veces tendremos que atravesar nuestros propios 
+Hallownest: días complicados, momentos en los que
+ dudemos de nosotros mismos y caminos que parezcan
+ no tener salida. Pero quiero que recuerdes algo:
+ no importa cuántas veces tropieces, siempre puedes 
+levantarte y continuar.
+        </p>
+
+        <p>
+           Espero que nunca abandones tus sueños y que 
+algún día puedas mirar atrás y sentirte orgullosa 
+de todo lo que lograste. Deseo de corazón que 
+cumplas cada una de tus metas, porque mereces 
+alcanzar cosas maravillosas.
+        </p>
+
+        <p>
+           Y así como el pequeño viajero no recorrió
+ su aventura sin dificultades, quiero que sepas
+ que tampoco tienes que enfrentar todo sola. Siempre 
+estaré para ti, en las buenas y en las malas,
+ acompañándote en tus momentos felices y apoyándote 
+cuando las cosas se pongan difíciles.
+        </p>
+
+        <p>
+            Sobre los regalitos que preparé para ti,
+ espero haberte sacado una sonrisa y que disfrutes
+ mucho los juegos. Los elegí y preparé con muchísimo cariño y amor, pensando en ti.
+
+Quizás esta historia no termine aquí, porque todavía
+ quedan muchos caminos por recorrer, sueños por cumplir
+ y aventuras por vivir.
+
+Sigue adelante, Avril. Incluso en el reino más oscuro
+ puede existir una luz que te guíe
+        </p>
+
+        <p class="signature">
+            Con todo mi cariño,<br>
+            Feliz Navidad, Avril. ✨
+        </p>
+
+        <button onclick="closeGift()">Volver a Hallownest</button>
+    </div>
+
+    <section class="dreams">
+        <h2>🌙 EL MUNDO DE LOS SUEÑOS</h2>
+
+        <p class="dream">
+            "Incluso el viajero más pequeño puede llegar
+            a descubrir grandes destinos."
+        </p>
+
+        <p class="dream">
+            "No permitas que la oscuridad de un día difícil
+            te haga olvidar la luz que llevas dentro."
+        </p>
+
+        <p class="dream">
+            "Los sueños no se alcanzan de un solo salto,
+            sino con cada paso que decides dar."
+        </p>
+
+        <p class="dream">
+            "Aunque el camino cambie, nunca dejes de avanzar."
+        </p>
+    </section>
+
+    <section class="charms">
+        <h2>✨ AMULETOS ESPECIALES ✨</h2>
+        <p>Elige un amuleto y descubre su mensaje.</p>
+
+        <div class="charm-list">
+            <div class="charm" onclick="showCharm(0)">
+                <span>💙</span>
+                Corazón
+            </div>
+
+            <div class="charm" onclick="showCharm(1)">
+                <span>🌟</span>
+                Esperanza
+            </div>
+
+            <div class="charm" onclick="showCharm(2)">
+                <span>🦋</span>
+                Sueños
+            </div>
+
+            <div class="charm" onclick="showCharm(3)">
+                <span>🌙</span>
+                Fortaleza
+            </div>
+        </div>
+
+        <p id="charmMessage">
+            Cada amuleto guarda un pequeño mensaje para ti...
+        </p>
+    </section>
+
+    <footer>
+        Hecho con cariño para Avril ❤️<br>
+        Que esta Navidad esté llena de magia.
+        <br><br>
+        ✨ End of the journey? Not yet. ✨
+    </footer>
+
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("gift").style.display = "none";
+    document.querySelector(".hint").style.display = "none";
+
+    document.getElementById("letter").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeGift() {
+    document.getElementById("letter").style.display = "none";
+    document.getElementById("gift").style.display = "block";
+    document.querySelector(".hint").style.display = "block";
+
+    document.getElementById("gift").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+const messages = [
+    "Este amuleto representa el cariño que te tengo. Nunca olvides que eres alguien muy especial para mí. ❤️",
+    "Incluso en los días difíciles, siempre existe una razón para seguir adelante. Confía en ti. 🌟",
+    "Nunca dejes de perseguir tus sueños. Espero verte cumplir cada uno de ellos. 🦋",
+    "Eres más fuerte de lo que piensas. No importa cuántos obstáculos aparezcan, puedes superarlos. 🌙"
+];
+
+function showCharm(index) {
+    document.getElementById("charmMessage").textContent =
+        messages[index];
+}
+
+// Crear nieve
+for (let i = 0; i < 75; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (5 + Math.random() * 9) + "s";
+    snow.style.animationDelay = (Math.random() * 8) + "s";
+    snow.style.fontSize = (8 + Math.random() * 12) + "px";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
