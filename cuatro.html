@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Avril - Hollow Knight Christmas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(ellipse at top, #263e60, transparent 65%),
+    linear-gradient(180deg, #101d35, #080d19);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, white, transparent),
+    radial-gradient(2px 2px at 40% 75%, white, transparent),
+    radial-gradient(2px 2px at 85% 65%, white, transparent);
+    background-size: 180px 180px;
+    animation: twinkle 3s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from {opacity:.3}
+    to {opacity:1}
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #d5eaff;
+    font-size: clamp(25px, 5vw, 38px);
+    text-shadow: 0 0 20px #76bfff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a5c7e9;
+    margin-bottom: 35px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* CABALLERO */
+.knight {
+    position: relative;
+    width: 110px;
+    height: 145px;
+    margin: 30px auto;
+    animation: float 3s infinite ease-in-out;
+}
+
+.mask {
+    position: absolute;
+    width: 80px;
+    height: 85px;
+    background: #eaf3fa;
+    border-radius: 45%;
+    top: 10px;
+    left: 15px;
+    box-shadow: 0 0 30px #a6dfff;
+}
+
+.mask::before, .mask::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    width: 25px;
+    height: 55px;
+    background: #eaf3fa;
+    border-radius: 100% 0 80% 0;
+}
+
+.mask::before {
+    left: 0;
+    transform: rotate(-20deg);
+}
+
+.mask::after {
+    right: 0;
+    transform: scaleX(-1) rotate(-20deg);
+}
+
+.eye {
+    position: absolute;
+    width: 9px;
+    height: 17px;
+    background: #182b43;
+    border-radius: 50%;
+    top: 40px;
+}
+
+.eye.left {left: 20px}
+.eye.right {right: 20px}
+
+.cloak {
+    position: absolute;
+    bottom: 0;
+    left: 3px;
+    width: 105px;
+    height: 65px;
+    background: #111c31;
+    border-radius: 50% 50% 15% 15%;
+}
+
+.hat {
+    position: absolute;
+    top: -30px;
+    left: 22px;
+    font-size: 35px;
+    z-index: 3;
+}
+
+@keyframes float {
+    50% {transform:translateY(-12px)}
+}
+
+/* REGALO */
+.gift-container {
+    cursor: pointer;
+    transition: .6s;
+}
+
+.gift {
+    width: 140px;
+    height: 105px;
+    background: #28547c;
+    border: 2px solid #9bd7ff;
+    margin: auto;
+    position: relative;
+    box-shadow: 0 0 25px #66baff80;
+    border-radius: 4px;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    left: 58px;
+    width: 20px;
+    height: 100%;
+    background: #d9c47d;
+}
+
+.gift::after {
+    content: "";
+    position: absolute;
+    top: 35px;
+    width: 100%;
+    height: 15px;
+    background: #d9c47d;
+}
+
+.lid {
+    position: absolute;
+    width: 154px;
+    height: 22px;
+    left: -9px;
+    top: -18px;
+    background: #5791c3;
+    border: 2px solid #b9e6ff;
+    transition: .7s;
+    z-index: 3;
+}
+
+.gift-container.open .lid {
+    transform: translateY(-70px) rotate(-20deg);
+}
+
+.gift-container.open {
+    opacity: 0;
+    transform: scale(.3);
+    pointer-events: none;
+}
+
+.instruction {
+    margin-top: 30px;
+    color: #c5dff7;
+    line-height: 1.8;
+}
+
+/* CARTA */
+.letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%) scale(0);
+    width: min(92%, 510px);
+    max-height: 84vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg,#f4f8fc,#dce9f4);
+    color: #1d334d;
+    padding: 30px;
+    border: 3px solid #8eb9dc;
+    border-radius: 12px;
+    box-shadow: 0 0 50px #70bfff80;
+    opacity: 0;
+    transition: .8s;
+    z-index: 10;
+    line-height: 1.85;
+}
+
+.letter.show {
+    transform: translate(-50%,-50%) scale(1);
+    opacity: 1;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #285b8b;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.line {
+    text-align: center;
+    color: #739bc1;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.letter p {
+    font-size: 15px;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.quote {
+    text-align: center;
+    padding: 17px;
+    margin: 20px 0;
+    background: #d5e6f3;
+    border-left: 4px solid #5289ba;
+    border-radius: 6px;
+    color: #244f78;
+    font-style: italic;
+}
+
+.quote strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.special {
+    background: #e5eef6;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #c5a75e;
+    margin: 20px 0;
+}
+
+.heart {
+    text-align: center;
+    font-size: 25px;
+    margin: 15px;
+}
+
+.signature {
+    text-align: center;
+    color: #285b8b;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+.signature small {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+button {
+    display: block;
+    margin: 25px auto 0;
+    background: #285b8b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* NIEVE */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {transform:translateY(110vh) rotate(360deg)}
+}
+
+@media(max-width:450px) {
+    .letter {padding:22px 18px}
+    .letter p {font-size:14px}
+    .letter h2 {font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <h1>HALLownest Christmas</h1>
+
+    <p class="subtitle">
+        UN PEQUEÑO REGALO PARA ALGUIEN ESPECIAL
+    </p>
+
+    <div class="knight">
+        <div class="hat">🎅</div>
+        <div class="mask">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+        </div>
+        <div class="cloak"></div>
+    </div>
+
+    <div class="gift-container" id="gift"
+         onclick="openGift()">
+
+        <div class="gift">
+            <div class="lid"></div>
+        </div>
+
+        <p class="instruction">
+            🎁 Para Avril ❤️<br>
+            Una sorpresa espera por ti.<br>
+            Haz clic para abrir tu regalo.
+        </p>
+
+    </div>
+</div>
+
+<!-- CARTA -->
+<div class="letter" id="letter">
+
+    <h2>❄ Feliz Navidad, Avril ❄</h2>
+
+    <div class="line">
+        ✦ UN MENSAJE DESDE EL REINO DE HALLOWNEST ✦
+    </div>
+
+    <div class="heart">💙</div>
+
+    <p>Mi querida Avril: ❤️</p>
+
+    <p>
+        Así como el pequeño Caballero recorrió
+        Hallownest enfrentándose a innumerables
+        desafíos, quiero recordarte que tú también
+        tienes la fuerza necesaria para superar
+        cualquier obstáculo que aparezca en tu vida.
+    </p>
+
+    <div class="quote">
+        <strong>⚔️ Una aventura nunca termina mientras
+        tengas fuerzas para continuar.</strong>
+        No importa cuántas veces caigas,
+        siempre puedes levantarte y volver a intentarlo.
+    </div>
+
+    <p>
+        Quiero que nunca dejes de luchar por tus sueños.
+        Espero que logres todas tus metas, que cumplas
+        cada uno de tus objetivos y que nunca dudes
+        de lo mucho que eres capaz de conseguir.
+    </p>
+
+    <div class="quote">
+        <strong>✨ Incluso en la oscuridad más profunda
+        puede existir una luz que nos guíe.</strong>
+        Nunca pierdas la esperanza, porque siempre
+        habrá algo bonito esperando más adelante.
+    </div>
+
+    <p>
+        Y quiero que tengas presente algo:
+        <b>siempre estaré para ti, en las buenas
+        y en las malas.</b> No solamente quiero
+        acompañarte cuando todo esté bien, también
+        quiero estar a tu lado cuando las cosas
+        se compliquen. Quiero escucharte, apoyarte
+        y recordarte que no tienes que enfrentar
+        todo sola.
+    </p>
+
+    <p>
+        Sobre los regalos, espero de corazón haberte
+        ayudado y que te hayan gustado. También espero
+        que disfrutes muchísimo los juegos.
+        Los preparé con tanto cariño y amor, pensando
+        en ti y en lo feliz que me haría verte disfrutar
+        de ellos.
+    </p>
+
+    <div class="special">
+        🎮 Así como en Hollow Knight cada pequeño
+        descubrimiento hace que la aventura sea especial,
+        espero que estos juegos te regalen muchas horas
+        de diversión, aventuras y momentos inolvidables.
+        ¡Disfrútalos muchísimo!
+    </div>
+
+    <div class="quote">
+        <strong>🌙 No necesitas ser perfecta para ser
+        extraordinaria.</strong>
+        Sigue tu propio camino, a tu ritmo,
+        y nunca dejes de creer en ti.
+    </div>
+
+    <p>
+        Gracias por ser parte de mi vida, Avril.
+        No sé qué aventuras nos esperan más adelante,
+        pero sí sé que quiero seguir compartiendo
+        momentos contigo.
+    </p>
+
+    <p>
+        Esta Navidad deseo que tengas mucha felicidad,
+        salud, tranquilidad y amor. Que el próximo año
+        esté lleno de oportunidades y que puedas mirar
+        atrás sintiéndote orgullosa de todo lo que
+        has conseguido.
+    </p>
+
+    <p style="text-align:center;color:#285b8b;">
+        <b>Te amo muchísimo, Avril. ❤️</b>
+    </p>
+
+    <div class="heart">❄️ 💙 🎄</div>
+
+    <div class="signature">
+        Con todo mi amor ❤️
+        <small>Siempre estaré para ti.</small>
+    </div>
+
+    <button onclick="closeGift()">
+        Volver a Hallownest
+    </button>
+
+</div>
+
+<script>
+
+// ABRIR REGALO
+function openGift() {
+    document.getElementById("gift").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("letter").classList.add("show");
+    }, 650);
+}
+
+// CERRAR CARTA
+function closeGift() {
+    document.getElementById("letter").classList.remove("show");
+
+    setTimeout(() => {
+        document.getElementById("gift").classList.remove("open");
+    }, 700);
+}
+
+// NIEVE
+for (let i = 0; i < 75; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 9) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
